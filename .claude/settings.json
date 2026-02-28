@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -l \"supabase\\\\|from ''@/integrations\" /e/SCHOOL_LOV/SEConnects/src/components/**/*.tsx /e/SCHOOL_LOV/SEConnects/src/components/*.tsx)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(grep -v \"//\")",
+      "Bash(grep -v \"^[[:space:]]*//\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost/api/setup/check)",
+      "Bash(grep -oE \"api\\\\.\\(get|post|put|delete|patch\\)\\\\\\([''\\\\`]/[^''\\\\`]*\")",
+      "Bash(grep -o \"api\\\\.[a-z]*\\([''\\\\`]/[^''\\\\`]*\")",
+      "Bash(xargs -0 grep -h \"api\\\\.\\\\\\(get\\\\|post\\\\|put\\\\|delete\\\\|patch\\\\\\)\")",
+      "Bash(grep -o \"''/[^'']*\\\\|''/[^'']*\\\\|\\\\`/[^'']*\")",
+      "Bash(/tmp/api_endpoints_report.txt:*)",
+      "Bash(php -r \":*)",
+      "Bash(php artisan tinker --execute=\"echo ''syntax ok'';\")",
+      "Bash(wc -l /e/SCHOOL_LOV/SEConnects/supabase/functions/*/index.ts)",
+      "Bash(curl -s -X POST http://localhost/api/auth/login -H \"Content-Type: application/json\" -H \"Accept: application/json\" -d '{\"\"email\"\":\"\"test@invalid.com\"\",\"\"password\"\":\"\"wrong\"\"}')"
+    ],
+    "additionalDirectories": [
+      "E:\\SCHOOL_LOV\\SEConnects",
+      "\\tmp"
+    ]
+  }
+}

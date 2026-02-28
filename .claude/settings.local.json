@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm uninstall @supabase/supabase-js)",
+      "Bash(docker exec backend-laravel.test-1 bash -c \"cd /var/www/html && php artisan admin:create --name=''Admin'' --email=''admin@school.com'' --password=''admin123''\")",
+      "Bash(docker exec backend-laravel.test-1 bash -c \"cd /var/www/html && php artisan tinker --execute=\"\"echo json_encode\\(DB::table\\(''users''\\)->join\\(''user_roles'', ''users.id'', ''='', ''user_roles.user_id''\\)->where\\(''user_roles.role'', ''admin''\\)->select\\(''users.email'', ''user_roles.role''\\)->get\\(\\)\\);\"\"\")",
+      "Bash(curl -s -X POST http://localhost/api/auth/login -H \"Content-Type: application/json\" -d '{\"\"email\"\":\"\"admin@school.com\"\",\"\"password\"\":\"\"admin123\"\"}')",
+      "Bash(docker exec backend-laravel.test-1 bash -c \"cd /var/www/html && php artisan tinker --execute=\"\"\\\\$u = App\\\\Models\\\\User::where\\(''email'',''admin@school.com''\\)->first\\(\\); echo \\\\$u ? ''found: ''.\\\\$u->id : ''not found'';\"\"\")",
+      "Bash(docker exec backend-laravel.test-1 bash -c \"cd /var/www/html && php artisan tinker --execute=\"\"DB::select\\(''DESCRIBE personal_access_tokens''\\);\"\" 2>&1\")",
+      "Bash(docker exec backend-laravel.test-1 bash -c \"cd /var/www/html && php artisan make:migration fix_personal_access_tokens_uuid\")",
+      "Bash(docker exec backend-laravel.test-1 bash -c \"cd /var/www/html && php artisan migrate\")",
+      "Bash(docker exec backend-laravel.test-1 bash -c \"cd /var/www/html && curl -s -X POST http://localhost/api/auth/login -H ''Content-Type: application/json'' -d ''{\"\"email\"\":\"\"admin@school.com\"\",\"\"password\"\":\"\"admin123\"\"}''\")",
+      "Bash(docker exec backend-laravel.test-1 bash -c \"curl -s -X POST http://localhost/api/auth/login -H ''Content-Type: application/json'' -H ''Origin: http://localhost:5173'' -H ''Accept: application/json'' -d ''{\"\"email\"\":\"\"admin@school.com\"\",\"\"password\"\":\"\"admin123\"\"}''\")",
+      "Bash(docker exec backend-laravel.test-1 bash -c \"curl -s -X POST http://localhost/api/auth/login -H ''Content-Type: application/json'' -H ''Accept: application/json'' -d ''{\"\"email\"\":\"\"admin@school.com\"\",\"\"password\"\":\"\"admin123\"\"}''\")",
+      "Bash(docker exec backend-laravel.test-1 bash -c \"cd /var/www/html && php artisan tinker --execute=\"\"DB::statement\\(''SET FOREIGN_KEY_CHECKS=0''\\); DB::table\\(''personal_access_tokens''\\)->truncate\\(\\); DB::table\\(''user_roles''\\)->truncate\\(\\); DB::table\\(''profiles''\\)->truncate\\(\\); DB::table\\(''teachers''\\)->truncate\\(\\); DB::table\\(''parents''\\)->truncate\\(\\); DB::table\\(''users''\\)->truncate\\(\\); DB::statement\\(''SET FOREIGN_KEY_CHECKS=1''\\); echo ''Done'';\"\"\")",
+      "Bash(docker exec backend-laravel.test-1 bash -c \"cd /var/www/html && php artisan admin:create\")",
+      "Bash(docker exec backend-laravel.test-1 bash -c \"cd /var/www/html && php artisan admin:create --name=''Admin'' --email=''admin@school.com'' --password=''Admin@123''\")",
+      "Bash(docker exec backend-laravel.test-1 bash -c \"cd /var/www/html && php artisan tinker --execute=\"\"DB::table\\(''user_roles''\\)->truncate\\(\\); DB::table\\(''profiles''\\)->truncate\\(\\); DB::table\\(''personal_access_tokens''\\)->truncate\\(\\); DB::table\\(''users''\\)->truncate\\(\\); echo ''All users deleted.'';\"\"\")"
+    ]
+  }
+}
